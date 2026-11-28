@@ -15,50 +15,50 @@ using size = std::size_t;
 
 template<typename T>
 struct Result {
-        T value;
-        bool ok;
+    T value;
+    bool ok;
 
-        static Result not_ok() {
-            return {.ok = false};
-        }
+    static Result not_ok() {
+        return {.ok = false};
+    }
 };
 
-struct Dice {
-        u32 count = 0;
-        u32 sides = 0;
-        i32 mod = 0;
+struct Dice { // fun fact: Dice is prural
+    u32 count = 0;
+    u32 sides = 0;
+    i32 mod = 0;
 
-        static Dice d4(const u32 count = 1) {
-            return {.count = count, .sides = 4, .mod = 0};
-        }
+    static Dice d4(const u32 count = 1) {
+        return {.count = count, .sides = 4, .mod = 0};
+    }
 
-        static Dice d6(const u32 count = 1) {
-            return {.count = count, .sides = 6, .mod = 0};
-        }
+    static Dice d6(const u32 count = 1) {
+        return {.count = count, .sides = 6, .mod = 0};
+    }
 
-        static Dice d8(const u32 count = 1) {
-            return {.count = count, .sides = 8, .mod = 0};
-        }
+    static Dice d8(const u32 count = 1) {
+        return {.count = count, .sides = 8, .mod = 0};
+    }
 
-        static Dice d10(const u32 count = 1) {
-            return {.count = count, .sides = 10, .mod = 0};
-        }
+    static Dice d10(const u32 count = 1) {
+        return {.count = count, .sides = 10, .mod = 0};
+    }
 
-        static Dice d12(const u32 count = 1) {
-            return {.count = count, .sides = 12, .mod = 0};
-        }
+    static Dice d12(const u32 count = 1) {
+        return {.count = count, .sides = 12, .mod = 0};
+    }
 
-        static Dice d20(const u32 count = 1) {
-            return {.count = count, .sides = 20, .mod = 0};
-        }
+    static Dice d20(const u32 count = 1) {
+        return {.count = count, .sides = 20, .mod = 0};
+    }
 
-        int min_value() const {
-            return count + mod;
-        }
+    int min_value() const {
+        return count + mod;
+    }
 
-        int max_value() const {
-            return count * sides + mod;
-        }
+    int max_value() const {
+        return count * sides + mod;
+    }
 };
 
 using RandomEngine = std::mt19937;
